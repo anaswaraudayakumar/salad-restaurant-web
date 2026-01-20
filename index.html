@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saladia</title>
+
+    <!-- tailwind css cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- fontawsome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <!-- aos cdn -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+</head>
+
+<body class="font-serif ">
+    <!-- navbar -->
+     <script src="https://cdn.tailwindcss.com"></script>
+
+<nav class="bg-white shadow-md fixed top-0 w-full z-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center h-16">
+
+      <!-- Logo -->
+      <div class="text-2xl font-bold text-green-700">Saladia</div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8 font-medium">
+        <a href="#" class="hover:text-green-600">Home</a>
+        <a href="#" class="hover:text-green-600">Menu</a>
+        <a href="#" class="hover:text-green-600">About</a>
+        <a href="#" class="hover:text-green-600">Contact</a>
+      </div>
+
+      <!-- Order Button -->
+      <div class="hidden md:block">
+        <button class="bg-green-600 text-white px-5 py-2 rounded-full hover:bg-green-500 transition">
+          Order Now
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden focus:outline-none">
+        ☰
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md">
+    <a href="#home" class="block px-4 py-3 border-b hover:bg-green-50">Home</a>
+    <a href="#menu" class="block px-4 py-3 border-b hover:bg-green-50">Menu</a>
+    <a href="#about" class="block px-4 py-3 border-b hover:bg-green-50">About</a>
+    <a href="#contacts" class="block px-4 py-3 hover:bg-green-50">Contact</a>
+    <div class="p-4">
+      <button class="w-full bg-green-600 text-white py-2 rounded-full">
+        Order Now
+      </button>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const btn = document.getElementById("menuBtn");
+  const menu = document.getElementById("mobileMenu");
+
+  btn.addEventListener("click", () => {
+    menu.classList.toggle("hidden");
+  });
+</script>
+
+    <!-- home -->
+    <section id="home" class="font-serif bg-[url(./images/background.jpg)] bg-cover md:bg-cover  h-[600px]">
+        <div class=" grid items-center ">
+            <div class="text-center mt-45 md:mt-30">
+                <h1 class="font-semibold italic text-lime-200 text-3xl md:text-8xl">Saladia.</h1>
+                <h1 class="font-semibold italic text-white  text-2xl md:text-7xl">Eat right, live bright.</h1>
+                <p class="text-xl md:text-4xl font-semibold text-white mb-4 mt-4">Your diet is a bank account. <br> Good
+                    food choices are good investments.
+                </p>
+
+                <!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
+                <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script> -->
+                <!-- button order now -->
+                <button command="show-modal" commandfor="dialog"
+                    class="rounded-md bg-black mt-5 text-white py-3 px-5 rounded-3xl font-semibold  hover:border-4 hover:border-white hover:bg-transparent">Order
+                    Now &rarr;
+                </button>
+                <el-dialog>
+                    <dialog id="dialog" aria-labelledby="dialog-title"
+                        class="fixed inset-0 size-auto max-h-none max-w-none overflow-y-auto bg-transparent backdrop:bg-transparent">
+                        <el-dialog-backdrop
+                            class="fixed inset-0 bg-gray-500/75 transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"></el-dialog-backdrop>
+
+                        <div tabindex="0"
+                            class="flex min-h-full items-end justify-center p-4 text-center focus:outline-none sm:items-center sm:p-0">
+                            <el-dialog-panel
+                                class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all data-closed:translate-y-4 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in sm:my-8 sm:w-full sm:max-w-lg data-closed:sm:translate-y-0 data-closed:sm:scale-95">
+                                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                                    <div class="sm:flex sm:items-start">
+
+                                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                                            <h3 id="dialog-title" class="text-base font-semibold text-gray-900">
+                                                Deliver My Bowl</h3>
+                                            <div class="mt-2">
+                                                <p class="text-sm text-gray-500">Guaranteed at your door by 30 minutes
+                                                    from now</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+                                    <button type="button" command="close" commandfor="dialog"
+                                        class="inline-flex w-full justify-center rounded-md bg-green-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-green-500 sm:ml-3 sm:w-auto">Confirm
+                                        your order</button>
+                                    <button type="button" command="close" commandfor="dialog"
+                                        class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs inset-ring inset-ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto">Cancel</button>
+                                </div>
+                            </el-dialog-panel>
+                        </div>
+                    </dialog>
+                </el-dialog>
+
+            </div>
+    </section>
+    <!-- we have -->
+    <div class="md:flex ml-6mt-8 mt-10 bg-lime-100 gap-20  bg-cover items-center">
+        <div class="place-items-center"><img class="w-60 p-10 md:p-10" src="./images/salad.png" alt="img"></div>
+        <div class="grid text-center md:text-end md:items-center  ">
+            <h1 class="font-semibold italic   text-black text-2xl md:text-6xl pb-4">The Healthiest <br>Bowls in Town
+            </h1>
+            <p class="pb-4 text-xl ">We didn't just want to make another salad; we wanted to redefine what 'healthy'
+                feels like. <br> At
+                Saladia, we
+                believe that clean eating should be the highlight of your day, not a chore.</p>
+        </div>
+    </div>
+    <!-- 30min -->
+    <div class="md:flex mt-8 bg-orange-100 gap-20  bg-cover items-center ">
+        <div class="grid text-center md:text-start md:items-center">
+            <h1 class="font-semibold italic   text-black text-2xl md:text-6xl p-4 md:pl-12">The 30-Min Promise</h1>
+            <p class=" pb-4 text-xl md:pl-12 md:text-justify"> We've mastered the logistics so your greens stay crisp
+                and your protein stays warm by the time they
+                reach your door.</p>
+        </div>
+        <div class=" place-items-center"><img class="w-60 p-10 md:p-10 " src="./images/avocado.png" alt="img2">
+
+        </div>
+    </div>
+    <!--About us  -->
+    <div id="about" class="mt-8 bg-lime-100 gap-20 bg-cover items-center">
+        <h1 class="font-semibold italic  text-center text-green-700 text-3xl md:text-6xl p-5">The Saladia Story</h1>
+
+
+        <div class="flex flex-col gap-6 md:flex-row md:gap:10 items-center">
+            <img src="./images/saladrest.webp"
+                class="w-full max-w-xs p-3 rounded-3xl object-cover md:pl-10 items-center" alt="rest">
+            <p class="text-justify p-6 md:p-10">We noticed a gap in the fast-paced 2026 lifestyle: you could get fast
+                food in minutes, but fresh, healthy
+                meals often took too long or lacked the personal touch you wanted.At Saladia, we decided that "healthy"
+                and "fast" should no longer be at odds. We didn't just want to build another salad bar; we wanted to
+                build a high-tech kitchen and delivery network that respects your time and your health equally.
+                We utilize hyper-local sourcing, meaning our greens are often harvested and delivered to our kitchen on
+                the same day they reach your bowl.We believe that in 2026, the best meal isn't just the one that tastes
+                good—it's the one that makes you feel good long after you've finished it. Saladia is here to fuel your
+                ambition, one fresh bowl at a time.</p>
+
+        </div>
+    </div>
+    <!-- Meet Our team -->
+    <div>
+        <div class="mt-8 mb-4 bg-orange-100 gap-20 bg-cover items-center">
+            <h1 class="font-semibold italic  text-center text-indigo-700 text-3xl md:text-6xl p-5">Meet Our team</h1>
+            <div class="flex flex-col md:flex-row md:gap-20  justify-center items-center">
+                <img class="w-full max-w-xs p-3 rounded-3xl object-cover md:rounded-full " src="./images/chef.jpg"
+                    alt="cook">
+                <img class="w-full max-w-xs p-3 rounded-3xl object-cover md:rounded-full" src="./images/chef2.jpg"
+                    alt="cook">
+                <img class="w-full max-w-xs p-3 rounded-3xl object-cover md:rounded-full" src="./images/Zomato.webp"
+                    alt="delivary">
+            </div>
+        </div>
+    </div>
+
+    <!-- coustomize yours bowl -->
+    <div class="mt-8 bg-lime-100 gap-20 bg-cover items-center">
+        <div class="flex flex-col md:flex-row md:gap-20  justify-center items-center ">
+            <div class="flex flex-col">
+                <h1 class="font-semibold italic  text-center text-green-700 text-2xl md:text-6xl p-5">Customize your
+                    Bowl</h1>
+                <h2 class="font-semibold text-center text-black text-xl md:text-3xl p-5">Your Bowl, Your Rules.</h2>
+                <p class="text-center "> From fiber-rich bases to house-made drizzles, craft a meal that's uniquely
+                    yours. We'll have it at your door in 30 minutes.</p>
+            </div>
+            <img src="./images/custom.png" alt="custom">
+        </div>
+
+
+    </div>
+    <!-- our menu -->
+    <section id="menu" class="bg-orange-100 py-12 px-4 mt-10">
+        <h2 class="text-3xl font-bold text-center text-green-700 mb-10 ">Our Fresh Menu</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+            <!-- Card 1 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:scale-105 transition">
+                <img src="./images/SaladiaCaesarSupreme-removebg-preview.png" alt="Salad 1"
+                    class="w-full h-56 object-cover">
+                <div class="p-4 text-center">
+                    <h3 class="font-semibold text-lg">Saladia Caesar Supreme</h3>
+                    <p class="text-sm text-gray-500">A fresh take on the classic with crisp Romaine, aged Parmesan,
+                        house-made sourdough croutons, and our signature creamy dressing</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:scale-105 transition">
+                <img src="./images/AegeanGreekClassic-removebg-preview.png" alt="Salad 2"
+                    class="w-full h-56 object-cover">
+                <div class="p-4 text-center">
+                    <h3 class="font-semibold text-lg">Aegean Greek Classic</h3>
+                    <p class="text-sm text-gray-500">A refreshing, lettuce-free mix of vine-ripened tomatoes, cucumbers,
+                        kalamata olives, red onion, and creamy blocks of feta seasoned with wild oregano.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:scale-105 transition">
+                <img src="./images/ModernCaliforniaCobb-removebg-preview.png" alt="Salad 3"
+                    class="w-full h-56 object-cover">
+                <div class="p-4 text-center">
+                    <h3 class="font-semibold text-lg">Modern California Cobb</h3>
+                    <p class="text-sm text-gray-500">A hearty, protein-packed bowl featuring grilled chicken, smoked
+                        bacon, hard-boiled eggs, avocado, and blue cheese over mixed garden greens.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:scale-105 transition">
+                <img src="./images/KaniMangoIndulgence-removebg-preview.png" alt="Salad 4"
+                    class="w-full h-56 object-cover">
+                <div class="p-4 text-center">
+                    <h3 class="font-semibold text-lg">Kani Mango Indulgence </h3>
+                    <p class="text-sm text-gray-500">A light, sweet, and savory 2026 favorite featuring shredded crab
+                        sticks (kani), ripe mango cubes, and mixed greens with a Japanese-style mayo dressing.</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:scale-105 transition">
+                <img src="./images/RoastedBroccoliniandGrain-removebg-preview.png" alt="Salad 5"
+                    class="w-full h-56 object-cover">
+                <div class="p-4 text-center">
+                    <h3 class="font-semibold text-lg">Roasted Broccolini & Grain</h3>
+                    <p class="text-sm text-gray-500">Highlighting 2026's "Vegetable of the Year," this bowl features
+                        roasted broccolini, nutty farro, and charred lemon vinaigrette.</p>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:scale-105 transition">
+                <img src="./images/shrimp-salad-with-hot-honey-sauce-peaches-removebg-preview.png" alt="Salad 6"
+                    class="w-full h-56 object-cover">
+                <div class="p-4 text-center">
+                    <h3 class="font-semibold text-lg">Zesty Shrimp & Honey Mustard</h3>
+                    <p class="text-sm text-gray-500">A restaurant-level experience at home featuring grilled shrimp,
+                        shredded carrots, and dried cranberries with a bright honey mustard drizzle. </p>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:scale-105 transition">
+                <img src="./images/Cashew-Crunch-Salad-3-removebg-preview.png" alt="Salad 7"
+                    class="w-full h-56 object-cover">
+                <div class="p-4 text-center">
+                    <h3 class="font-semibold text-lg">Asian-Inspired Sesame Crunch</h3>
+                    <p class="text-sm text-gray-500">A vibrant mix of cucumber, carrots, and your choice of tofu or
+                        chicken, tossed in a rich toasted sesame dressing.</p>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:scale-105 transition">
+                <img src="./images/StrawberryandFetaSpinach-removebg-preview.png" alt="Salad 8"
+                    class="w-full h-56 object-cover">
+                <div class="p-4 text-center">
+                    <h3 class="font-semibold text-lg">Strawberry & Feta Spinach</h3>
+                    <p class="text-sm text-gray-500"> A perfect balance of sweet and tangy featuring fresh strawberries,
+                        baby spinach, toasted pecans, and feta cheese.</p>
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:scale-105 transition">
+                <img src="./images/superfood-salad-serving-bowl-removebg-preview.png" alt="Salad 9"
+                    class="w-full h-56 object-cover">
+                <div class="p-4 text-center">
+                    <h3 class="font-semibold text-lg">The Superfood Fuel-Up</h3>
+                    <p class="text-sm text-gray-500"> A nutrient-dense powerhouse with kale, roasted sweet potatoes,
+                        chickpeas, edamame, and a turmeric-tahini dressing</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!--Contact us -->
+
+    <section id="contacts" class="mt-10 py-14 px-4 bg-green-50">
+        <h2 class="text-3xl font-bold text-center mb-10">Get in Touch</h2>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+
+            <!-- Left Info -->
+            <div class="space-y-6">
+                <h3 class="text-xl font-semibold">We'd love to hear from you...</h3>
+                <p class="text-gray-600">
+                    Have a question about our menu or want to place a bulk order? Reach out anytime.
+                </p>
+
+                <div class="space-y-4 text-sm">
+                    <p><i class="fa-solid fa-location-dot"></i>Kochi, Kerala</p>
+                    <p> <i class="fa-solid fa-phone"></i>+91 98765 43210</p>
+                    <p><i class="fa-regular fa-message"></i> hello@saladia.com</p>
+                    <p> <i class="fa-regular fa-clock"></i>Mon-Sun: 8 AM -10 PM</p>
+                </div>
+            </div>
+
+            <!-- Right Form -->
+            <form class="bg-white rounded-xl shadow-md p-6 space-y-4">
+                <input type="text" placeholder="Your Name"
+                    class="w-full border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+
+                <input type="email" placeholder="Your Email"
+                    class="w-full border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+
+                <textarea rows="4" placeholder="Your Message"
+                    class="w-full border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"></textarea>
+
+                <button class="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-500 transition">
+                    Send Message
+                </button>
+            </form>
+
+        </div>
+    </section>
+    <!--footer -->
+    <footer class="bg-green-900 text-white pt-12 pb-y6">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-col-3 gap-8">
+
+            <!-- first section -->
+            <div>
+                <h2 class="text-2xl font-bold mb-3">Saladia</h2>
+                <p class="text-sm text-green-100">Fresh, fast & healthy bowls made with love</p>
+            </div>
+            <!-- link section  -->
+            <div>
+                <h3 class="font-semibold mb-3">Quick Links</h3>
+                <ul class="space-y-2 text-sm text-green-100">
+                    <a href="#home" class="hover:text-white">Home</li>
+                    <li><a href="#menu" class="hover:text-white">Menu</a></li>
+                    <li><a href="#about" class="hover:text-white">About</a></li>
+                    <li><a href="#contacts" class="hover:text-white">Contact</a></li>
+
+                </ul>
+            </div>
+            <!-- contact  -->
+            <div>
+                <h3 class="font-semibold mb-3">Contact</h3>
+                <ul class="space-y-2 text-sm text-green-100">
+                    <li>Kochi, Kerala</li>
+                    <li>+91 98765 43210</li>
+                    <li>hello@saladia.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class=" border-green-700 mt-10 pt-4 text-center text-sm text-green-200">
+            © 2026 Saladia. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+
+</html>
